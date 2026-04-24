@@ -6,9 +6,9 @@ app.use(cors());
 app.use(express.json());
 
 
-const USER_ID = "johndoe_17091999";          // fullname_ddmmyyyy
-const EMAIL_ID = "john.doe@srmist.edu.in";   // your college email
-const COLLEGE_ROLL = "RA2111003010001";       // your roll number
+const USER_ID = "SarveshKumar_11042005";          // fullname_ddmmyyyy
+const EMAIL_ID = "sk6476@srmist.edu.in";   // your college email
+const COLLEGE_ROLL = "RA2311003010053";       // your roll number
 
 
 // 1. Validate a single entry
