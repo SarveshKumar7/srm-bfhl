@@ -5,20 +5,20 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// ─── CHANGE THESE TO YOUR DETAILS ───────────────────────────────────────────
+
 const USER_ID = "johndoe_17091999";          // fullname_ddmmyyyy
 const EMAIL_ID = "john.doe@srmist.edu.in";   // your college email
 const COLLEGE_ROLL = "RA2111003010001";       // your roll number
-// ─────────────────────────────────────────────────────────────────────────────
 
-// ── 1. Validate a single entry ────────────────────────────────────────────────
+
+// 1. Validate a single entry
 function isValidEntry(raw) {
   const s = raw.trim();
   // must be exactly X->Y where X and Y are single uppercase letters
   return /^[A-Z]->[A-Z]$/.test(s);
 }
 
-// ── 2. Parse and classify entries ────────────────────────────────────────────
+// 2. Parse and classify entries 
 function parseEntries(data) {
   const validEdges = [];       // {parent, child} objects (first occurrences only)
   const invalidEntries = [];
@@ -49,7 +49,7 @@ function parseEntries(data) {
   return { validEdges, invalidEntries, duplicateEdges };
 }
 
-// ── 3. Build adjacency list, detect multi-parent (diamond), group nodes ───────
+// 3. Build adjacency list, detect multi-parent (diamond), group nodes
 function buildGraph(validEdges) {
   // childParent: child -> first parent (diamond rule)
   const childParent = {};
@@ -74,7 +74,7 @@ function buildGraph(validEdges) {
   return { childParent, childrenOf, allNodes, usedEdges };
 }
 
-// ── 4. Find connected components ──────────────────────────────────────────────
+// ── 4. Find connected components 
 function findComponents(allNodes, childrenOf, childParent) {
   const visited = new Set();
   const components = [];
@@ -116,7 +116,7 @@ function findComponents(allNodes, childrenOf, childParent) {
   return components;
 }
 
-// ── 5. Detect cycle in a directed graph (DFS) ────────────────────────────────
+// ── 5. Detect cycle in a directed graph (DFS) 
 function hasCycle(nodes, childrenOf) {
   const WHITE = 0, GRAY = 1, BLACK = 2;
   const color = {};
@@ -138,7 +138,7 @@ function hasCycle(nodes, childrenOf) {
   return false;
 }
 
-// ── 6. Calculate depth (longest root-to-leaf path in node count) ───────────────
+//  6. Calculate depth (longest root-to-leaf path in node count) 
 function calcDepth(node, childrenOf, memo = {}) {
   if (memo[node] !== undefined) return memo[node];
   const children = childrenOf[node] || [];
@@ -155,7 +155,7 @@ function calcDepth(node, childrenOf, memo = {}) {
   return memo[node];
 }
 
-// ── 7. Build nested tree object ───────────────────────────────────────────────
+// 7. Build nested tree object 
 function buildTree(node, childrenOf) {
   const children = childrenOf[node] || [];
   const obj = {};
@@ -165,7 +165,7 @@ function buildTree(node, childrenOf) {
   return obj;
 }
 
-// ── 8. Main processing function ───────────────────────────────────────────────
+// 8. Main processing function
 function processData(data) {
   const { validEdges, invalidEntries, duplicateEdges } = parseEntries(data);
   const { childParent, childrenOf, allNodes } = buildGraph(validEdges);
@@ -208,7 +208,7 @@ function processData(data) {
     }
   }
 
-  // ── Summary ──
+  // Summary 
   const nonCyclic = hierarchies.filter((h) => !h.has_cycle);
   const cyclic = hierarchies.filter((h) => h.has_cycle);
 
@@ -239,7 +239,7 @@ function processData(data) {
   };
 }
 
-// ── Route ─────────────────────────────────────────────────────────────────────
+// Route 
 app.post("/bfhl", (req, res) => {
   try {
     const { data } = req.body;
